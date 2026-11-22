@@ -355,7 +355,8 @@ git:
   #
   # See https://github.com/jesseduffield/lazygit/blob/master/docs/Custom_DiffRenderers.md
   # for more information.
-  diffRenderers: []
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never
 
   # Config relating to committing
   commit:
