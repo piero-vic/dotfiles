@@ -11,9 +11,6 @@ return {
     },
   },
 
-  -- Ledger
-  { 'ledger/vim-ledger', ft = 'ledger' },
-
   -- LeetCode
   {
     'kawre/leetcode.nvim',
