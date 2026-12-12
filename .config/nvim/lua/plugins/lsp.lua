@@ -18,34 +18,6 @@ return {
       'saghen/blink.cmp',
     },
     init = function()
-      local go_to_definition = function()
-        if vim.bo.filetype ~= 'go' then
-          return require('telescope.builtin').lsp_definitions()
-        end
-
-        -- Go to definition from go to templ
-        vim.lsp.buf.definition {
-          on_list = function(options)
-            if options == nil or options.items == nil or #options.items == 0 then
-              return
-            end
-
-            local prefix = options.items[1].filename:match '(.-)_templ%.go$'
-            if prefix == nil then
-              return vim.lsp.buf.definition()
-            end
-
-            local function_name = vim.fn.expand '<cword>'
-            options.items[1].filename = prefix .. '.templ'
-
-            vim.fn.setqflist({}, ' ', options)
-            vim.api.nvim_command 'cfirst'
-
-            vim.api.nvim_command('silent! /templ ' .. function_name)
-          end,
-        }
-      end
-
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
         callback = function(event)
@@ -66,7 +38,7 @@ return {
           end)
 
           -- Extras
-          map('n', 'gd', go_to_definition)
+          map('n', 'gd', require('telescope.builtin').lsp_definitions)
           map('n', 'grd', vim.lsp.buf.declaration)
           map({ 'n', 'x' }, 'gq', function()
             vim.lsp.buf.format { async = true }
