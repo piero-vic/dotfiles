@@ -4,7 +4,6 @@ return {
   dependencies = {
     'rafamadriz/friendly-snippets',
     'folke/lazydev.nvim',
-    'kristijanhusak/vim-dadbod-completion',
   },
   version = '1.*',
   ---@module 'blink.cmp'
@@ -19,11 +18,9 @@ return {
     sources = {
       default = { 'lsp', 'buffer', 'snippets', 'path' },
       per_filetype = {
-        sql = { 'dadbod' },
         lua = { inherit_defaults = true, 'lazydev' },
       },
       providers = {
-        dadbod = { name = 'Dadbod', module = 'vim_dadbod_completion.blink' },
         lazydev = { name = 'LazyDev', module = 'lazydev.integrations.blink', score_offset = 100 },
       },
     },

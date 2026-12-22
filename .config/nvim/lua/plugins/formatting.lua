@@ -26,8 +26,6 @@ return {
       -- Markup
       typst = { 'typstyle' },
       markdown = { 'prettier' },
-      -- SQL
-      sql = { 'pg_format' },
       -- Python
       python = { 'black' },
     },
