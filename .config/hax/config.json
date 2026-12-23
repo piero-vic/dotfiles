@@ -1,0 +1,16 @@
+{
+  "provider": "ollama-cloud",
+  "model": "glm-5.4",
+  "providers": {
+    "ollama-cloud": {
+      "base_url": "https://ollama.com/v1",
+      "api_key_env": "OLLAMA_API_KEY",
+      "catalog_id": "ollama-cloud"
+    },
+    "amazon-bedrock": {
+      "base_url": "https://bedrock-mantle.us-east-1.api.aws/v1",
+      "api_key_env": "AWS_BEARER_TOKEN_BEDROCK",
+      "catalog_id": "amazon-bedrock"
+    }
+  }
+}
